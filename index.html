@@ -9,13 +9,22 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script>
+    // Pre-paint theme to avoid a flash of the wrong palette.
+    try {
+      var saved = localStorage.getItem('asciitab-theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
   <header>
     <nav>
-      <a href="#" class="logo">
+      <a href="#top" class="logo">
         <span class="logo-icon">&gt;_</span>
         AsciiTab
       </a>
@@ -29,17 +38,34 @@
             <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
           </svg>
         </a>
-        <button class="theme-toggle" id="themeToggle">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          Mocha
-        </button>
+        <div class="theme-picker" id="themePicker">
+          <button class="theme-toggle" id="themeToggle" aria-haspopup="listbox" aria-expanded="false">
+            <span class="swatch" id="themeSwatch" aria-hidden="true"></span>
+            <span id="themeLabel">Mocha</span>
+          </button>
+          <div class="theme-menu" id="themeMenu" role="listbox" aria-label="Catppuccin theme">
+            <button class="theme-option" data-theme="mocha" role="option">
+              <span class="swatch swatch-mocha" aria-hidden="true"></span>Mocha
+            </button>
+            <button class="theme-option" data-theme="macchiato" role="option">
+              <span class="swatch swatch-macchiato" aria-hidden="true"></span>Macchiato
+            </button>
+            <button class="theme-option" data-theme="frappe" role="option">
+              <span class="swatch swatch-frappe" aria-hidden="true"></span>Frapp&eacute;
+            </button>
+            <button class="theme-option" data-theme="latte" role="option">
+              <span class="swatch swatch-latte" aria-hidden="true"></span>Latte
+            </button>
+          </div>
+        </div>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <pre class="hero-ascii">
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <pre class="hero-ascii" id="heroAscii" aria-label="AsciiTab banner">
    /$$$$$$                      /$$ /$$ /$$$$$$$$        /$$      
   /$$__  $$                    |__/|__/|__  $$__/       | $$      
  | $$  \ $$  /$$$$$$$  /$$$$$$$ /$$ /$$   | $$  /$$$$$$ | $$$$$$$ 
@@ -52,7 +78,7 @@
                                                                   
       </pre>
       <h1>AsciiTab Theme Hub</h1>
-      <p>Your keyboard-driven new tab dashboard. Choose your vibe, own your workflow.</p>
+      <p class="hero-sub"><span id="typeTarget">Your keyboard-driven new tab dashboard. Choose your vibe, own your workflow.</span><span class="caret" aria-hidden="true">&#9608;</span></p>
       <div class="hero-cta">
         <a href="#themes" class="btn btn-primary">Browse Themes</a>
         <a href="https://github.com/Not-Siddharth19" target="_blank" rel="noopener" class="btn btn-secondary">
@@ -62,19 +88,29 @@
           View on GitHub
         </a>
       </div>
+      <div class="theme-strip" id="themeStrip" role="group" aria-label="Preview a Catppuccin flavor">
+        <span class="strip-label">wears it too &mdash; press <kbd>T</kbd></span>
+        <button class="strip-chip" data-theme="mocha" type="button">
+          <span class="chip-dots" aria-hidden="true"><i style="--c:#1e1e2e"></i><i style="--c:#45475a"></i><i style="--c:#cba6f7"></i><i style="--c:#f5c2e7"></i></span>
+          Mocha
+        </button>
+        <button class="strip-chip" data-theme="macchiato" type="button">
+          <span class="chip-dots" aria-hidden="true"><i style="--c:#24273a"></i><i style="--c:#494d64"></i><i style="--c:#c6a0f6"></i><i style="--c:#f5bde6"></i></span>
+          Macchiato
+        </button>
+        <button class="strip-chip" data-theme="frappe" type="button">
+          <span class="chip-dots" aria-hidden="true"><i style="--c:#303446"></i><i style="--c:#51576d"></i><i style="--c:#ca9ee6"></i><i style="--c:#f4b8e4"></i></span>
+          Frapp&eacute;
+        </button>
+        <button class="strip-chip" data-theme="latte" type="button">
+          <span class="chip-dots" aria-hidden="true"><i style="--c:#eff1f5"></i><i style="--c:#ccd0da"></i><i style="--c:#8839ef"></i><i style="--c:#ea76cb"></i></span>
+          Latte
+        </button>
+      </div>
       <div class="browser-badges">
-        <span class="browser-badge">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.25c5.385 0 9.75 4.365 9.75 9.75s-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12 6.615 2.25 12 2.25z"/><path d="M12 5.25a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5z"/></svg>
-          Chrome
-        </span>
-        <span class="browser-badge">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.25c5.385 0 9.75 4.365 9.75 9.75s-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12 6.615 2.25 12 2.25z"/><path d="M12 5.25a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5z"/></svg>
-          Firefox
-        </span>
-        <span class="browser-badge">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.25c5.385 0 9.75 4.365 9.75 9.75s-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12 6.615 2.25 12 2.25z"/><path d="M12 5.25a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5z"/></svg>
-          Edge
-        </span>
+        <span class="browser-badge">Chrome</span>
+        <span class="browser-badge">Firefox</span>
+        <span class="browser-badge">Edge</span>
       </div>
     </section>
 
@@ -84,83 +120,48 @@
           <h2>Available Themes</h2>
           <p>Pick your palette. All themes support keyboard commands, widgets, and full customization.</p>
         </div>
-        <div class="themes-grid">
-          <div class="theme-card">
-            <div class="theme-preview">
-              <div class="theme-preview-mocha"></div>
-            </div>
-            <div class="theme-info">
-              <h3>Catppuccin</h3>
-              <p class="theme-desc">Mocha / Latte / Macchiato / Frappé</p>
-              <div class="theme-actions">
-                <a href="https://addons.mozilla.org" target="_blank" rel="noopener" class="btn btn-small">Firefox</a>
-                <a href="https://github.com/Not-Siddharth19/AsciiTab-Catppuccin" target="_blank" rel="noopener" class="btn btn-small btn-secondary">Chrome</a>
-              </div>
+        <div class="theme-list">
+          <div class="theme-row row-catppuccin">
+            <h3>Catppuccin</h3>
+            <p class="theme-desc">Mocha &middot; Macchiato &middot; Frapp&eacute; &middot; Latte</p>
+            <div class="theme-actions">
+              <a href="https://addons.mozilla.org/en-US/firefox/addon/asciitab/" target="_blank" rel="noopener">Firefox</a>
+              <a href="https://github.com/Not-Siddharth19/AsciiTab-Catppuccin" target="_blank" rel="noopener">Chrome</a>
             </div>
           </div>
-          <div class="theme-card">
-            <div class="theme-preview">
-              <div class="theme-preview-rosepine"></div>
-            </div>
-            <div class="theme-info">
-              <h3>Rose Pine</h3>
-              <p class="theme-desc">Dawn / Moon / Star</p>
-              <div class="theme-actions">
-                <a href="#" class="btn btn-small btn-disabled">Firefox</a>
-                <a href="#" class="btn btn-small btn-secondary">Chrome</a>
-              </div>
+          <div class="theme-row row-rosepine">
+            <h3>Rose Pine</h3>
+            <p class="theme-desc">Dawn &middot; Moon &middot; Star</p>
+            <div class="theme-actions">
+              <span class="is-soon">soon</span>
             </div>
           </div>
-          <div class="theme-card">
-            <div class="theme-preview">
-              <div class="theme-preview-tokyo"></div>
-            </div>
-            <div class="theme-info">
-              <h3>Tokyo Night</h3>
-              <p class="theme-desc">Storm / Light / Black</p>
-              <div class="theme-actions">
-                <a href="#" class="btn btn-small btn-disabled">Firefox</a>
-                <a href="#" class="btn btn-small btn-secondary">Chrome</a>
-              </div>
+          <div class="theme-row row-tokyo">
+            <h3>Tokyo Night</h3>
+            <p class="theme-desc">Storm &middot; Light &middot; Black</p>
+            <div class="theme-actions">
+              <span class="is-soon">soon</span>
             </div>
           </div>
-          <div class="theme-card">
-            <div class="theme-preview">
-              <div class="theme-preview-dracula"></div>
-            </div>
-            <div class="theme-info">
-              <h3>Dracula</h3>
-              <p class="theme-desc">Classic dark theme</p>
-              <div class="theme-actions">
-                <a href="#" class="btn btn-small btn-disabled">Firefox</a>
-                <a href="#" class="btn btn-small btn-secondary">Chrome</a>
-              </div>
+          <div class="theme-row row-dracula">
+            <h3>Dracula</h3>
+            <p class="theme-desc">Classic dark</p>
+            <div class="theme-actions">
+              <span class="is-soon">soon</span>
             </div>
           </div>
-          <div class="theme-card">
-            <div class="theme-preview">
-              <div class="theme-preview-nord"></div>
-            </div>
-            <div class="theme-info">
-              <h3>Nord</h3>
-              <p class="theme-desc">Arctic, north-blu</p>
-              <div class="theme-actions">
-                <a href="#" class="btn btn-small btn-disabled">Firefox</a>
-                <a href="#" class="btn btn-small btn-secondary">Chrome</a>
-              </div>
+          <div class="theme-row row-nord">
+            <h3>Nord</h3>
+            <p class="theme-desc">Arctic, north-blu</p>
+            <div class="theme-actions">
+              <span class="is-soon">soon</span>
             </div>
           </div>
-          <div class="theme-card">
-            <div class="theme-preview">
-              <div class="theme-preview-github"></div>
-            </div>
-            <div class="theme-info">
-              <h3>GitHub</h3>
-              <p class="theme-desc">Dimmed / Dark / Light</p>
-              <div class="theme-actions">
-                <a href="#" class="btn btn-small btn-disabled">Firefox</a>
-                <a href="#" class="btn btn-small btn-secondary">Chrome</a>
-              </div>
+          <div class="theme-row row-github">
+            <h3>GitHub</h3>
+            <p class="theme-desc">Dimmed &middot; Dark &middot; Light</p>
+            <div class="theme-actions">
+              <span class="is-soon">soon</span>
             </div>
           </div>
         </div>
@@ -186,8 +187,7 @@
             <div class="collapsible-content">
               <div class="collapsible-inner">
                 <ol>
-                  <li>Go to <a href="https://addons.mozilla.org" target="_blank" rel="noopener">addons.mozilla.org</a></li>
-                  <li>Search for "AsciiTab"</li>
+                  <li>Open the <a href="https://addons.mozilla.org/en-US/firefox/addon/asciitab/" target="_blank" rel="noopener">AsciiTab add-on page</a></li>
                   <li>Click <strong>Add to Firefox</strong></li>
                   <li>Click <strong>Add</strong> when prompted</li>
                   <li>Open a new tab to see AsciiTab</li>
@@ -341,7 +341,7 @@
                 <li><strong>You must:</strong> Distribute source code if you distribute binaries</li>
                 <li><strong>You cannot:</strong> Use the name "AsciiTab" for derivative works</li>
               </ul>
-              <a href="LICENSE" target="_blank" class="btn btn-secondary">View Full License</a>
+              <a href="license.html" class="btn btn-secondary">View Full License</a>
             </div>
           </div>
         </div>
@@ -498,13 +498,18 @@
             <span class="footer-dot"></span>
             <a href="https://github.com/Not-Siddharth19/AsciiTab-Catppuccin" target="_blank" rel="noopener">GitHub</a>
             <span class="footer-dot"></span>
-            <a href="LICENSE" target="_blank">License</a>
+            <a href="license.html">License</a>
           </div>
         </div>
         <div class="footer-social">
           <a href="https://github.com/Not-Siddharth19" target="_blank" rel="noopener" class="social-icon" title="GitHub">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/siddoestech" target="_blank" rel="noopener" class="social-icon" title="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 448 512" fill="currentColor">
+              <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
             </svg>
           </a>
           <a href="#" class="social-icon" title="Discord">
@@ -522,6 +527,17 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Keyboard hints bar -->
+  <div class="keybar" id="keybar" role="group" aria-label="Keyboard shortcuts">
+    <span class="keybar-item"><kbd>T</kbd> cycle theme</span>
+    <span class="keybar-item"><kbd>G</kbd> github</span>
+    <span class="keybar-item"><kbd>&#8593;</kbd><kbd>&#8595;</kbd> jump section</span>
+    <span class="keybar-item"><kbd>Home</kbd> top</span>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=3"></script>
 </body>
 </html>

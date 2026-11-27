@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mocha">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AsciiTab licensing - MPL 2.0 permissions, obligations, third-party credits and the full license text">
+  <meta name="theme-color" content="#1e1e2e">
+  <title>License — AsciiTab</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script>
+    // Pre-paint theme to avoid a flash of the wrong palette.
+    try {
+      var saved = localStorage.getItem('asciitab-theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <span class="logo-icon">>_</span>
+        AsciiTab
+      </a>
+      <div class="nav-links">
+        <a href="index.html#themes">Themes</a>
+        <a href="index.html#install">Install</a>
+        <a href="index.html#about">About</a>
+        <a href="https://github.com/Not-Siddharth19" target="_blank" rel="noopener" id="githubLink">
+          <span>GitHub</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+        <div class="theme-picker" id="themePicker">
+          <button class="theme-toggle" id="themeToggle" aria-haspopup="listbox" aria-expanded="false">
+            <span class="swatch" id="themeSwatch" aria-hidden="true"></span>
+            <span id="themeLabel">Mocha</span>
+          </button>
+          <div class="theme-menu" id="themeMenu" role="listbox" aria-label="Catppuccin theme">
+            <button class="theme-option" data-theme="mocha" role="option">
+              <span class="swatch swatch-mocha" aria-hidden="true"></span>Mocha
+            </button>
+            <button class="theme-option" data-theme="macchiato" role="option">
+              <span class="swatch swatch-macchiato" aria-hidden="true"></span>Macchiato
+            </button>
+            <button class="theme-option" data-theme="frappe" role="option">
+              <span class="swatch swatch-frappe" aria-hidden="true"></span>Frappé
+            </button>
+            <button class="theme-option" data-theme="latte" role="option">
+              <span class="swatch swatch-latte" aria-hidden="true"></span>Latte
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- License hero -->
+    <section class="legal-hero" id="legal">
+      <div class="container">
+        <p class="legal-eyebrow">// licensing</p>
+        <h1>License</h1>
+        <p class="lede">
+          AsciiTab is free and open source software, released under the
+          <strong>Mozilla Public License 2.0</strong>. This page is the full story:
+          what you are allowed to do, what you have to do in return, what is
+          <em>not</em> granted, plus every third-party component and the complete
+          legal text.
+        </p>
+        <div class="privacy-badges">
+          <span class="badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            MPL 2.0
+          </span>
+          <span class="badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Free Forever
+          </span>
+          <span class="badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            No Paywalls
+          </span>
+        </div>
+        <div class="hero-cta">
+          <a href="#summary" class="btn btn-primary">Quick summary</a>
+          <a href="#full-text" class="btn btn-secondary">Read the full text</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick summary -->
+    <section id="summary">
+      <div class="container">
+        <div class="section-header">
+          <h2>The Short Version</h2>
+          <p>Plain English. The complete legal text further down is what actually counts.</p>
+        </div>
+
+        <div class="perm-grid">
+          <div class="perm-card perm-yes">
+            <h3><span class="perm-dot" aria-hidden="true"></span>You can</h3>
+            <ul>
+              <li>Use AsciiTab for free, forever</li>
+              <li>Read, modify and rebuild the source</li>
+              <li>Use it privately with zero publishing</li>
+              <li>Redistribute it, commercially or not</li>
+              <li>Fork it and ship your own version</li>
+              <li>Bundle it inside a bigger project</li>
+            </ul>
+          </div>
+
+          <div class="perm-card perm-must">
+            <h3><span class="perm-dot" aria-hidden="true"></span>You must</h3>
+            <ul>
+              <li>Keep the copyright notice and license</li>
+              <li>Share the source for MPL-covered files you distribute</li>
+              <li>Label files you changed as modified</li>
+              <li>Include the license with any copy you hand out</li>
+            </ul>
+          </div>
+
+          <div class="perm-card perm-no">
+            <h3><span class="perm-dot" aria-hidden="true"></span>Not granted</h3>
+            <ul>
+              <li>No right to the “AsciiTab” name, logo or branding</li>
+              <li>No warranty of any kind, express or implied</li>
+              <li>No liability protection waived — we are not responsible for damages</li>
+              <li>No patent rights beyond those the license spells out</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="legal-note">
+          <strong>File-level, not project-level.</strong> MPL 2.0 applies to each covered
+          file individually. In a combined project you may place your own files under any
+          license you like — only the MPL-covered files have to stay under MPL 2.0.
+          Private, internal use carries no obligations at all; obligations start when you
+          distribute.
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works in practice -->
+    <section id="details">
+      <div class="container">
+        <div class="section-header">
+          <h2>How MPL 2.0 Works In Practice</h2>
+          <p>The questions people actually ask about this license.</p>
+        </div>
+
+        <div class="terms-list">
+          <div class="terms-item">
+            <strong>What exactly is covered?</strong>
+            <p>
+              Everything in this repository: the landing page, stylesheets, scripts, icons,
+              the extension manifest and the theme definitions — the whole
+              <code>AsciiTab</code> project. The <code>LICENSE</code> file at the repository
+              root is the authoritative copy.
+            </p>
+          </div>
+          <div class="terms-item">
+            <strong>Can I use it commercially?</strong>
+            <p>
+              Yes. You may sell it, bundle it with a paid product, or offer it as part of a
+              service. The only condition is that the MPL-covered files remain available
+              under MPL 2.0 for anyone who receives the software.
+            </p>
+          </div>
+          <div class="terms-item">
+            <strong>Do I have to publish my changes?</strong>
+            <p>
+              Only if you distribute AsciiTab to other people. If you change it for
+              yourself and never hand it out, nothing needs to be published. If you do
+              distribute it, you must make the source of the covered files you changed
+              available, and mark those files as modified.
+            </p>
+          </div>
+          <div class="terms-item">
+            <strong>Can I relicense my own files?</strong>
+            <p>
+              Yes. MPL 2.0 lets you add your own files to the project under any license you
+              choose. The file-level approach means your code and the original AsciiTab code
+              can sit side by side under different terms. You may also include MPL-covered
+              code in GPL projects, because MPL 2.0 is one-way compatible with the GPL.
+            </p>
+          </div>
+          <div class="terms-item">
+            <strong>What about patents?</strong>
+            <p>
+              Contributors grant you a patent license covering the claims necessarily
+              infringed by their contributions. That grant ends automatically if you start
+              patent litigation against anyone claiming the software infringes their patent.
+            </p>
+          </div>
+          <div class="terms-item">
+            <strong>Can I use the AsciiTab name for my fork?</strong>
+            <p>
+              No. Trademark rights are not part of the license. You may describe the origin
+              of the software truthfully, but you may not present a derivative as official
+              AsciiTab or use its branding as your own.
+            </p>
+          </div>
+          <div class="terms-item">
+            <strong>What if I just want to use it privately?</strong>
+            <p>
+              Then there is nothing to do. Install it, fork it, tweak it — the
+              obligations in this license only apply when you pass the software on to
+              somebody else.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full license text -->
+    <section id="full-text">
+      <div class="container">
+        <div class="section-header">
+          <h2>Full License Text</h2>
+          <p>Mozilla Public License Version 2.0 — verbatim, exactly as it ships in the repository.</p>
+        </div>
+
+        <pre class="license-full" tabindex="0" aria-label="Mozilla Public License 2.0 full text">Mozilla Public License Version 2.0
+
+1. Definitions
+
+1.1. "Contributor"
+     means each individual or legal entity that creates, contributes to the
+     creation of, or owns Covered Software.
+
+1.2. "Contributor Version"
+     means the combination of the contributions of one or more contributors to
+     Covered Software, and the particular version of Covered Software (as
+     applicable) created or modified by such contributor in its Covered Software.
+
+1.3. "Covered Software"
+     means (a) the original software, or (b) any modifications made to the
+     original software, or (c) the new software provided or made available by
+     the contributor for use in connection with the original software.
+
+1.4. "Executable"
+     means Covered Software in any form other than Source Code Form.
+
+1.5. "Initial Developer"
+     means the individual or entity identified as the Initial Developer in the
+     Source Code notice required by Exhibit A.
+
+1.6. "Larger Work"
+     means software that combines Covered Software with other software, or
+     devices, or other items, not part of the Covered Software.
+
+1.7. "Licensable"
+     means having the legal right to do, perform, or otherwise cause
+     the execution of, a copyright work.
+
+1.8. "License"
+     means this document.
+
+1.9. "Licensed"
+     as used in this License, means that the individual, or legal entity
+     on whose behalf you are making the License, has the legal right and
+     authority to do, or to make others do, all the things that the
+     License grants you the right to do.
+
+1.10. "Modifications"
+     means any addition to or deletion from the substance of any file
+     containing Covered Software, or any new file that contains any
+     Covered Software.
+
+1.11. "Patent Claims"
+     means any patent claim(s) now owned, or hereafter acquired, by a
+     contributor that would be infringed by the use or sale of Covered
+     Software, or any portion thereof, alone, or in combination with any
+     other contribution, or other product or service.
+
+1.12. "Source Code Form"
+     means the form of the work for making modifications to it,
+     including any source code, documentation, and any instructions
+     that may enable you to copy, modify, create, or otherwise make
+     the Modifications available to others.
+
+1.13. "You"
+     (or "Your") means an individual, or legal entity, exercising
+     rights under this License. For legal entities, "You" includes any
+     entity that controls, is controlled by, or is under common control
+     with You. For purposes of this definition, "control" means (a) the
+     power, direct or indirect, to cause the direction or management of such
+     entity, whether by contract or otherwise, or (b) ownership of more than
+     fifty percent (50%) of the outstanding shares or beneficial ownership
+     of such entity.
+
+2. License Grants
+
+2.1. Copyright License
+     Subject to the terms and conditions of this License, each Contributor hereby
+     grants to You a perpetual, worldwide, non-exclusive, royalty-free, copyright
+     license to reproduce, prepare derivative works of, publicly display,
+     publicly perform, sublicense, and distribute the Covered Software
+     and derivative works thereof.
+
+2.2. Patent License
+     Subject to the terms and conditions of this License, each Contributor
+     hereby grants to You a perpetual, worldwide, non-exclusive, royalty-free,
+     patent license to make, have made, use, offer to sell, sell, import,
+     and otherwise transfer the Covered Software, where such license applies
+     only to those patent claims licensable by the Contributor that are
+     necessarily infringed by their Contributions alone or by combination
+     of their Contributions with the Covered Software to which
+     those Contributions were submitted. If You institute patent
+     litigation or other claims against any entity (including a
+     cross-claim or counterclaim in a lawsuit) alleging that the
+     Covered Software or a Contribution within the Covered Software
+     constitutes direct or contributory patent infringement, then the
+     patent licenses granted to You under this License for that
+     Covered Software shall terminate as of the date such litigation
+     is filed.
+
+2.3. No Field of Use
+     No license is granted to You for the use of the name, trademark,
+     service mark, or logo of any Contributor, except as necessary for
+     reasonable and customary use in describing the origin of the Covered
+     Software.
+
+3. Availability of Source Code
+
+3.1. Source Code
+     The Covered Software shall be made available in Source Code Form to
+     the public as a .zip archive with standard copyright notices attached.
+
+3.2. Copyright Notice
+     The Source Code Form of the Covered Software must display the following
+     notice:
+
+          This file contains Source Code Form. The Initial Developer
+          places the following copyright notice, and the license must
+          be included in all copies of any part of this file.
+
+     and include at least one prominent and clearly identifiable notice
+     in each file containing Source Code indicating that the Source Code
+     has been made available under the Mozilla Public License 2.0.
+
+4. Disclaimer of Warranty
+
+     COVERED SOFTWARE IS PROVIDED WITHOUT WARRANTY OF ANY KIND, EITHER
+     EXPRESSED OR IMPLIED, INCLUDING, WITHOUT LIMITATION, WARRANTIES
+     THAT THE COVERED SOFTWARE IS FREE OF DEFECTS, MERCHANTABLE, FIT FOR A
+     PARTICULAR PURPOSE OR NON-INFRINGING. THE ENTIRE RISK AS TO THE
+     QUALITY AND PERFORMANCE OF THE COVERED SOFTWARE IS WITH YOU.
+     SHOULD ANY COVERED SOFTWARE PROVE DEFECTIVE IN ANY RESPECT, YOU
+     (NOT THE INITIAL DEVELOPER OR ANY OTHER CONTRIBUTOR) ASSUME THE
+     COST OF ANY NECESSARY SERVICING, REPAIR OR CORRECTION. THIS
+     DISCLAIMER OF WARRANTY CONSTITUTES AN ESSENTIAL PART OF THIS
+     LICENSE. NO USE OF ANY COVERED SOFTWARE IS AUTHORIZED HEREUNDER
+     EXCEPT UNDER THIS DISCLAIMER.
+
+5. Limitation of Liability
+
+     UNDER NO CIRCUMSTANCES AND UNDER NO LEGAL THEORY, WHETHER TORT
+     (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE, SHALL THE INITIAL
+     DEVELOPER, ANY CONTRIBUTOR, OR ANY DISTRIBUTOR OF COVERED SOFTWARE,
+     OR ANY SUPPLIER OF ANY OF THOSE PARTIES, OR ANY OTHER PARTY WHO
+     MAY MODIFY OR REDISTRIBUTE THE COVERED SOFTWARE AS PERMITTED
+     ABOVE, BE LIABLE TO YOU FOR ANY INDIRECT, SPECIAL, INCIDENTAL,
+     OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER INCLUDING, WITHOUT
+     LIMITATION, DAMAGES FOR LOSS OF GOODWILL, WORK STOPPAGE, COMPUTER
+     FAILURE OR MALFUNCTION, OR ANY AND ALL OTHER COMMERCIAL DAMAGES
+     OR LOSSES, EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY
+     OF SUCH DAMAGES. THIS LIMITATION OF LIABILITY SHALL NOT APPLY
+     TO LIABILITY FOR DEATH OR PERSONAL INJURY RESULTING FROM SUCH
+     PARTY'S NEGLIGENCE TO THE EXTENT APPLICABLE LAW PROHIBITS SUCH
+     LIMITATION. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OR
+     LIMITATION OF INCIDENTAL OR CONSEQUENTIAL DAMAGES, SO THIS EXCLUSION
+     AND LIMITATION MAY NOT APPLY TO YOU.
+
+6. Litigation
+
+     This License shall be governed by and construed in accordance
+     with the laws of the State of California, without regard to any
+     conflicts of laws provisions. Any litigation relating to this
+     License shall be subject to the jurisdiction of the Federal
+     Courts of the Northern District of California, and the parties
+     consent to personal jurisdiction therein.
+
+---
+
+Mozilla Public License 2.0 - See https://www.mozilla.org/MPL/2.0/
+
+AsciiTab is licensed under Mozilla Public License 2.0</pre>
+
+        <div class="legal-links">
+          <a href="LICENSE" target="_blank" rel="noopener" class="btn btn-secondary">Raw LICENSE file</a>
+          <a href="https://www.mozilla.org/MPL/2.0/" target="_blank" rel="noopener" class="btn btn-secondary">mozilla.org/MPL/2.0</a>
+          <a href="https://github.com/Not-Siddharth19/AsciiTab" target="_blank" rel="noopener" class="btn btn-secondary">Source repository</a>
+        </div>
+
+        <div class="legal-note">
+          <strong>Precedence.</strong> If anything on this page is ever worded loosely, the
+          <code>LICENSE</code> file and the official MPL 2.0 text are the versions that
+          apply.
+        </div>
+      </div>
+    </section>
+
+    <!-- Third-party -->
+    <section id="third-party">
+      <div class="container">
+        <div class="section-header">
+          <h2>Third-Party Components</h2>
+          <p>Everything that is not written by us, and the terms it comes with.</p>
+        </div>
+
+        <ul class="credits-list">
+          <li><strong>AsciiTab source & site</strong> — Mozilla Public License 2.0</li>
+          <li><strong>JetBrains Mono typeface</strong> — SIL Open Font License 1.1</li>
+          <li><strong>Catppuccin color palettes</strong> — MIT license</li>
+          <li><strong>Google Fonts delivery</strong> — served under Google Fonts terms</li>
+          <li><strong>GitHub icon</strong> — Octicons, MIT license</li>
+          <li><strong>Instagram & Discord icons</strong> — brand assets of their owners, used only as outbound links</li>
+          <li><strong>ASCII art banner</strong> — original work, MPL 2.0 with the rest of the project</li>
+          <li><strong>favicon.svg & icons/</strong> — MPL 2.0 with the rest of the project</li>
+        </ul>
+
+        <div class="legal-note">
+          <strong>Brands.</strong> AsciiTab is not affiliated with, endorsed by or sponsored
+          by GitHub, Instagram, Discord, Mozilla, JetBrains or Catppuccin. All trademarks
+          belong to their respective owners; they appear here to describe compatibility and
+          to link to our profiles.
+        </div>
+      </div>
+    </section>
+
+    <!-- Reusing it -->
+    <section id="reuse">
+      <div class="container">
+        <div class="section-header">
+          <h2>Reusing AsciiTab</h2>
+          <p>Want to build your own startpage on top of this? That is exactly what the license is for.</p>
+        </div>
+
+        <ol class="steps-list">
+          <li><strong>Clone</strong> <span>Fork or download the repository from GitHub.</span></li>
+          <li><strong>Modify</strong> <span>Edit the styles, ASCII art, commands and themes however you like.</span></li>
+          <li><strong>Keep notices</strong> <span>Leave the copyright notice and the MPL 2.0 license in place.</span></li>
+          <li><strong>Mark changes</strong> <span>Note which files you modified when you distribute your version.</span></li>
+          <li><strong>Share source</strong> <span>If you hand out an app or binary, ship the covered source with it.</span></li>
+        </ol>
+
+        <div class="legal-note">
+          <strong>Disclaimer of warranty.</strong> The software is provided “as is”,
+          without warranty of any kind, including merchantability, fitness for a particular
+          purpose and non-infringement. In no event shall the authors be liable for any
+          claim, damages or other liability arising from the use of the software.
+        </div>
+
+        <div class="legal-links">
+          <a href="https://github.com/Not-Siddharth19/AsciiTab" target="_blank" rel="noopener" class="btn btn-primary">Star on GitHub</a>
+          <a href="https://github.com/Not-Siddharth19/AsciiTab/issues" target="_blank" rel="noopener" class="btn btn-secondary">Report an issue</a>
+          <a href="index.html#themes" class="btn btn-secondary">Browse themes</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <span class="footer-logo">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"/>
+                <line x1="12" y1="19" x2="20" y2="19"/>
+              </svg>
+            </span>
+            <span class="footer-name">AsciiTab</span>
+          </div>
+          <div class="footer-links">
+            <a href="index.html#themes">Themes</a>
+            <span class="footer-dot"></span>
+            <a href="index.html#install">Install</a>
+            <span class="footer-dot"></span>
+            <a href="index.html#about">About</a>
+            <span class="footer-dot"></span>
+            <a href="https://github.com/Not-Siddharth19/AsciiTab-Catppuccin" target="_blank" rel="noopener">GitHub</a>
+            <span class="footer-dot"></span>
+            <a href="license.html">License</a>
+          </div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/Not-Siddharth19" target="_blank" rel="noopener" class="social-icon" title="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/siddoestech" target="_blank" rel="noopener" class="social-icon" title="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 448 512" fill="currentColor">
+              <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-icon" title="Discord">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+          </a>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-tagline">Your keyboard-driven new tab. Built for speed.</p>
+          <p class="footer-license">MPL 2.0 Open Source</p>
+          <p class="footer-copy">© 2024 AsciiTab · Made with care</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Keyboard hints bar -->
+  <div class="keybar" id="keybar" role="group" aria-label="Keyboard shortcuts">
+    <span class="keybar-item"><kbd>T</kbd> cycle theme</span>
+    <span class="keybar-item"><kbd>G</kbd> github</span>
+    <span class="keybar-item"><kbd>↑</kbd><kbd>↓</kbd> jump section</span>
+    <span class="keybar-item"><kbd>Home</kbd> top</span>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
